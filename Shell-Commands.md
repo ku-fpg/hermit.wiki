@@ -16,12 +16,23 @@ It means that {} scopes the lenses.
 Commands
 --------
 
-**help** listing commands, and giving some help
-**status** list the HERMIT zipper structure; aka git status
+ * **help** listing commands, and giving some help
+ * **status** list the HERMIT zipper structure; aka git status
+ * **type** gives the type of HEAD, if possible
 
-Labels?
--------
+Navigation
+ * **up**, **down**, **left**, **right**
+ * **snap** -- freeze where the viewing cursor is on the current cursor
 
-**HEAD** the current ModGuts.
+
+Labels 
+------
+
+ * **VIEWPORT** -
+ * **POINT**  -
+
+ * **HEAD** the current ModGuts.
+ * **SRC** the original ModGuts.
+
 
 
