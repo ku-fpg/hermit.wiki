@@ -10,3 +10,18 @@ Ideas
     { consider 'fib 
     ; stuff 
     }
+
+It means that {} scopes the lenses.
+
+Commands
+--------
+
+**help** listing commands, and giving some help
+**status** list the HERMIT zipper structure; aka git status
+
+Labels?
+-------
+
+**HEAD** the current ModGuts.
+
+
