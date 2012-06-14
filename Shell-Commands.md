@@ -6,7 +6,9 @@ Ideas
 
 * ; can separate top-level commands
 * {  ... } can scope lenses. An issue is what does
+
 ``{ up }
+
 do?
 
 
