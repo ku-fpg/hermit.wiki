@@ -28,11 +28,15 @@ Navigation
 Labels 
 ------
 
- * **VIEWPORT** -
- * **POINT**  -
+Lenses
+ * **VIEWPORT** - what we can see
+ * **POINT** - current focus point
 
- * **HEAD** the current ModGuts.
- * **SRC** the original ModGuts.
+Invariant: VIEWPORT <= POINT
+
+ASTs
+ * **HEAD** - the current ModGuts.
+ * **SRC** - the original ModGuts.
 
 
 
