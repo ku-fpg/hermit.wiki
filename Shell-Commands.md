@@ -5,12 +5,8 @@ The HERMIT Shell language started as a quick way of running KURE commands, and h
 Ideas
 
 * ; can separate top-level commands
-* {  ... } can scope lenses. An issue is what does
+* {  ... } can scope lenses. An issue is what does {up} do, because of the escape of scope.
 
-``{ up }
-
-do?
-
-
-
-
+    { consider 'fib 
+    ; stuff 
+    }
