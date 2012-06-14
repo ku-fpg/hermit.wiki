@@ -8,10 +8,14 @@ Ideas
 * {  ... } can scope lenses. An issue is what does {up} do, because of the escape of scope.
 
     { consider 'fib 
-    ; stuff 
+    ; stuff with fib
     }
 
 It means that {} scopes the lenses.
+
+An alternative is
+
+ consider 'fib { stuff with fib }
 
 Commands
 --------
@@ -21,7 +25,7 @@ Commands
  * **type** gives the type of HEAD, if possible
 
 Navigation
- * **up**, **down**, **left**, **right**
+ * **up**, **down**, **left**, **right** -- move the CURSOR
  * **snap** -- freeze where the viewing cursor is on the current cursor
 
 
@@ -30,7 +34,7 @@ Labels
 
 Lenses
  * **VIEWPORT** - what we can see
- * **POINT** - current focus point
+ * **CURSOR** - current focus point
 
 Invariant: VIEWPORT <= POINT
 
