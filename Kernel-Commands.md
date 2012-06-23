@@ -2,6 +2,8 @@
 
 Words in names are separated by hyphens.
 
+Most primitive rewrites are named to reflect the names given by Andre Dos Santos in his PhD dissertation.
+
 Floating
 --------
 
