@@ -19,7 +19,7 @@ To float a case from the right-hand side of an application, use **case-float-arg
 
     f (case e of alt1 -> v1) ==> case e of alt1 -> f v1
 
-**TODO: we could just combine these into a single _case-float_ rewrite that tries both.
+**TODO: we could just combine these into a single _case-float_ rewrite that tries both.**
 
 Namings
 -------
