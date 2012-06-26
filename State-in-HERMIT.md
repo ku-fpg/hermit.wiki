@@ -21,12 +21,24 @@ Scoped AST
 Commands
 ========
 
-There are four types of commands: 
+There are four types of commands: Commands, Queries, Shell
 
 Commands changes things. We record this using a list.
 
-   Commands : [ ScopedASTs x Command x ScopedASTs ]
-   Queries : [ ScopedAST x Query ]
+   Commands : [ ScopedAST x Command x ScopedAST ]
+
+Queries ask questions, and perhaps fail. An assertion has
+type **TranslateH Core ()**; perhaps only these are stored.
+
+   Queries : [ ScopedAST x Query ] -- assertions only???
+
+Groups
+======
+
+Groups join together sequences of commands. They overlay on
+top of the list of commands.
+
+   Groups : [ ScopedAST x ScopedAST x Text ]
 
 To Consider
 ===========
