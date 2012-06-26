@@ -12,3 +12,17 @@ were AST is an Int label.
 Properties
 
  * An AST's id number is always higher that its parent
+
+Scoped AST 
+==========
+
+    ScopedASTs : ScopedAST -> ModGuts x Path x [Path]
+
+Commands
+========
+
+Commands changes things. We record this using a list.
+
+   Commands : [ ScopedASTs x Command x ScopedASTs ]
+
+
