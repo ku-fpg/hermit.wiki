@@ -21,8 +21,14 @@ Scoped AST
 Commands
 ========
 
+There are four types of commands: 
+
 Commands changes things. We record this using a list.
 
    Commands : [ ScopedASTs x Command x ScopedASTs ]
+   Queries : [ ScopedAST x Query ]
 
+To Consider
+===========
 
+???
