@@ -25,12 +25,12 @@ There are four types of commands: Commands, Queries, Shell
 
 Commands changes things. We record this using a list.
 
-   Commands : [ ScopedAST x Command x ScopedAST ]
+    Commands : [ ScopedAST x Command x ScopedAST ]
 
 Queries ask questions, and perhaps fail. An assertion has
 type **TranslateH Core ()**; perhaps only these are stored.
 
-   Queries : [ ScopedAST x Query ] -- assertions only???
+    Queries : [ ScopedAST x Query ] -- assertions only???
 
 Groups
 ======
