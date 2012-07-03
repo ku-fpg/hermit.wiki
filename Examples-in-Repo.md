@@ -1,5 +1,8 @@
 This is a map of what example is where in our repo.
 
+ * Any example we work on goes into its own directory in examples
+ * Any paper copies (and freezes) these examples in sub-dir (like Haskell2012).
+
 examples dir
 ------------
 
