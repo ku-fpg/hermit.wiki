@@ -5,12 +5,14 @@ examples dir
 
  * Haskell2012 - Examples from the Haskell 2012 paper
    * Fib - shows how things work
-     
-    We unfold fib to show how things operate overall.
+     We unfold fib once to show how things operate overall.
 
    * Reverse - Our larger, low-level reverse example
  
    * Other??
+
+ * Fib - Example of Tupling
+ * What else??
 
 tests dir
 ---------
