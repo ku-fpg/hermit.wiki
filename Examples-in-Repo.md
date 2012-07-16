@@ -10,12 +10,17 @@ examples dir
    * Fib - shows how things work
      We unfold fib once to show how things operate overall.
 
-   * Reverse - Our larger, low-level reverse example
+   * Reverse - Our larger, low-level reverse example.
  
    * Other??
 
- * Fib - Example of Tupling
- * What else??
+ * Last - A classic simple example.
+
+ * Fib - Example of Tupling.
+
+ * Reverse - Higher-level script than in the Haskell 2012 paper.
+
+ * Flatten - Another append-vanishes example, based on the Reverse example.
 
 tests dir
 ---------
@@ -26,8 +31,6 @@ tests dir
 To Include 
 ----------
 
-
- * Reverse - larger example, first ww example
  * Life - Can we translate to a stronger type
  * Concat Vanish - Phil's neat w/w like idea
 
