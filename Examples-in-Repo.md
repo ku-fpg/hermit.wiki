@@ -12,7 +12,7 @@ examples dir
 
    * Reverse - Our larger, low-level reverse example.
  
-   * Other??
+   * Append - A demonstration of GHC RULES (no use of HERMIT).
 
  * Last - A classic simple example.
 
