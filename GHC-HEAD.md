@@ -5,7 +5,8 @@ Building a patched GHC HEAD for HERMIT:
 # git config --global core.autocrlf false
 git clone http://darcs.haskell.org/ghc.git/
 cd ghc
-./sync-all --testsuite --no-dph get # no-dph saves you time by not compiling DPH, use as needed
+# no-dph saves you time by not compiling DPH, use as needed
+./sync-all --testsuite --no-dph get 
 # saves some headaches
 git config --global diff.ignoreSubmodules dirty
 # apply the space leak patch
