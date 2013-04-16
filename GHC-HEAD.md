@@ -7,6 +7,12 @@ git clone http://darcs.haskell.org/ghc.git/
 cd ghc
 # no-dph saves you time by not compiling DPH, use as needed
 ./sync-all --testsuite --no-dph get 
+# BEGIN - Only for syb-opt (which needs modified base libraries for inlining info)
+# cd libraries
+# rm -rf base/
+# git clone http://michaeldadams.org/projects/hermit/base.git
+# cd ..
+# END - Only for syb-opt
 # saves some headaches
 git config --global diff.ignoreSubmodules dirty
 # apply the space leak patch
