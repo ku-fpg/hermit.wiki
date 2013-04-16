@@ -54,7 +54,8 @@ Now we need to build all the libraries HERMIT depends on. Cabal can take care of
 
 ```
 cabal update
-cabal install text          # need a version >= 0.11.2.3
+# need a version >= 0.11.2.3
+cabal install text          
 # kure
 git clone https://github.com/ku-fpg/kure.git
 cd kure
