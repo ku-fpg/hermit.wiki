@@ -1,3 +1,4 @@
+```
 # If on windows, uncomment the following line:
 # git config --global core.autocrlf false
 git clone http://darcs.haskell.org/ghc.git/
@@ -10,30 +11,38 @@ wget http://hackage.haskell.org/trac/ghc/raw-attachment/ticket/7702/Fix-thunk-le
 git am Fix-thunk-leak-in-CoreM-s-CoreWriter-7702.patch
 # set up mk/build.mk
 cp mk/build.mk.sample mk/build.mk
+```
 
 Now edit mk/build.mk
-uncomment: BuildFlavour = quick
-change: GhcLibWays = $(if $(filter $(DYNAMIC_GHC_PROGRAMS),YES),v dyn,v)
-    to: GhcLibWays = v dyn p
+uncomment: `BuildFlavour = quick`
+change: `GhcLibWays = $(if $(filter $(DYNAMIC_GHC_PROGRAMS),YES),v dyn,v)`
+    to: `GhcLibWays = v dyn p`
 
 Now build ghc (and grab drink of your choice):
 See: http://hackage.haskell.org/trac/ghc/wiki/Building/Preparation if you have problems here.
+```
 perl boot
 ./configure
 make
+```
 
+```
 cd inplace/bin
 ln -s ghc-stage2 ghc
 pwd
+```
 
-add the result of 'pwd' to the beginning of your PATH. With the symlink, should allow you to use
+add the result of `pwd` to the beginning of your PATH. With the symlink, should allow you to use
 your existing cabal with your newly compiled GHC HEAD
-try: 'which ghc' and 'ghc -V' to make sure the right one is being used
+try: `which ghc` and `ghc -V` to make sure the right one is being used
 also, edit your ~/.cabal/config to uncomment (or add) the following:
+```
     library-profiling: True
     shared: True
     executable-profiling: True
+```
 
+```
 # now all the libraries
 # these are all fixed in various ways to work for GHC HEAD
 # so the version numbers are somewhat meaningless
@@ -74,5 +83,6 @@ git clone git@github.com:ku-fpg/hermit.git
 cd hermit
 cabal install
 cd ..
+```
 
 Now you should be able to run HERMIT with GHC HEAD.
