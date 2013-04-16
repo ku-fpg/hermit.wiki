@@ -1,3 +1,5 @@
+Building a patched GHC HEAD for HERMIT:
+
 ```
 # If on windows, uncomment the following line:
 # git config --global core.autocrlf false
@@ -47,10 +49,9 @@ also, edit your ~/.cabal/config to uncomment (or add) the following:
     executable-profiling: True
 ```
 
+Now we need to build all the libraries HERMIT depends on. Cabal can take care of this for the most part, but some libraries need to be patched to work with HEAD. 
+
 ```
-# now all the libraries
-# these are all fixed in various ways to work for GHC HEAD
-# so the version numbers are somewhat meaningless
 cabal update
 cabal install text          # need a version >= 0.11.2.3
 # kure
