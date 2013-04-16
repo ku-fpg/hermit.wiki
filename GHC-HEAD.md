@@ -19,7 +19,7 @@ uncomment: `BuildFlavour = quick`
 
 change: `GhcLibWays = $(if $(filter $(DYNAMIC_GHC_PROGRAMS),YES),v dyn,v)`
 
-    to: `GhcLibWays = v dyn p`
+   to: `GhcLibWays = v dyn p`
 
 Now build ghc (and grab drink of your choice):
 See: http://hackage.haskell.org/trac/ghc/wiki/Building/Preparation if you have problems here.
