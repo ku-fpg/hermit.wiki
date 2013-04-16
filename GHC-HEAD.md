@@ -29,6 +29,8 @@ perl boot
 make
 ```
 
+Once done, symlink the stage2 compiler.
+
 ```
 cd inplace/bin
 ln -s ghc-stage2 ghc
