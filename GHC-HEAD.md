@@ -14,8 +14,11 @@ cp mk/build.mk.sample mk/build.mk
 ```
 
 Now edit mk/build.mk
+
 uncomment: `BuildFlavour = quick`
+
 change: `GhcLibWays = $(if $(filter $(DYNAMIC_GHC_PROGRAMS),YES),v dyn,v)`
+
     to: `GhcLibWays = v dyn p`
 
 Now build ghc (and grab drink of your choice):
