@@ -61,7 +61,9 @@ Now we need to build all the libraries HERMIT depends on. Cabal can take care of
 ```
 cabal update
 # need a version >= 0.11.2.3
-cabal install text          
+# for some reason the modular solver pulls in an older version of bytestring
+# than what comes with GHC HEAD, which will break things for you later
+cabal install text --solver=topdown
 # kure
 git clone https://github.com/ku-fpg/kure.git
 cd kure
