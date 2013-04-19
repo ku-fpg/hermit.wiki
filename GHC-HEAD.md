@@ -51,9 +51,7 @@ your existing cabal with your newly compiled GHC HEAD
 try: `which ghc` and `ghc -V` to make sure the right one is being used
 also, edit your ~/.cabal/config to uncomment (or add) the following:
 ```
-    library-profiling: True
     shared: True
-    executable-profiling: True
 ```
 
 Now we need to build all the libraries HERMIT depends on. Cabal can take care of this for the most part, but some libraries need to be patched to work with HEAD. 
