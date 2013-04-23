@@ -16,6 +16,7 @@ cd ghc
 # saves some headaches
 git config --global diff.ignoreSubmodules dirty
 # apply the space leak patch
+# on a mac: `curl -O` instead of `wget`
 wget http://hackage.haskell.org/trac/ghc/raw-attachment/ticket/7702/Fix-thunk-leak-in-CoreM-s-CoreWriter-7702.patch
 git am Fix-thunk-leak-in-CoreM-s-CoreWriter-7702.patch
 # set up mk/build.mk
