@@ -69,8 +69,6 @@ git clone http://michaeldadams.org/projects/hermit/syb.git
 cd syb
 cabal install
 cd ..
-# You'll need happy >= 1.18.6 to build HERMIT
-# But as happy is an application, you don't need to build it with GHC HEAD
 # hermit
 git clone git@github.com:ku-fpg/hermit.git
 cd hermit
