@@ -55,14 +55,10 @@ also, edit your ~/.cabal/config to uncomment (or add) the following:
     shared: True
 ```
 
-Now we need to build all the libraries HERMIT depends on. Cabal can take care of this for the most part, but some libraries need to be patched to work with HEAD. 
+Now to build HERMIT itself:
 
 ```
 cabal update
-# need a version >= 0.11.2.3
-# for some reason the modular solver pulls in an older version of bytestring
-# than what comes with GHC HEAD, which will break things for you later
-cabal install text --solver=topdown
 # kure
 git clone https://github.com/ku-fpg/kure.git
 cd kure
@@ -71,24 +67,6 @@ cd ..
 # syb - if running syb-opt
 git clone http://michaeldadams.org/projects/hermit/syb.git
 cd syb
-cabal install
-cd ..
-# unordered-containers - patched for HEAD
-wget http://www.ittc.ku.edu/~afarmer/unordered-containers-0.2.3.0.tar.gz
-tar -xvzf unordered-containers-0.2.3.0.tar.gz
-cd unordered-containers-0.2.3.0
-cabal install
-cd ..
-# blaze-builder - patched for HEAD
-wget http://www.ittc.ku.edu/~afarmer/blaze-builder-0.3.1.0.tar.gz
-tar -xvzf blaze-builder-0.3.1.0.tar.gz
-cd blaze-builder-0.3.1.0
-cabal install
-cd ..
-# aeson - patched for HEAD
-wget http://www.ittc.ku.edu/~afarmer/aeson-0.6.1.0.tar.gz
-tar -xvzf aeson-0.6.1.0.tar.gz
-cd aeson-0.6.1.0
 cabal install
 cd ..
 # You'll need happy >= 1.18.6 to build HERMIT
