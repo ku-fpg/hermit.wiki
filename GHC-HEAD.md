@@ -14,7 +14,7 @@ cd ghc
 # git clone http://michaeldadams.org/projects/hermit/base.git
 # cd ghc-prim
 # wget http://michaeldadams.org/projects/hermit/ghc.diff-inline-list-eq
-# git am ghc.diff-inline-list-eq
+# git apply ghc.diff-inline-list-eq
 # cd ../..
 # END - Only for hermit-syb
 # saves some headaches
