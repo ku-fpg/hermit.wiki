@@ -3,20 +3,23 @@ Building a patched GHC HEAD for HERMIT:
 ```
 # If on windows, uncomment the following line:
 # git config --global core.autocrlf false
+# NB: on a mac `curl -O` instead of `wget`
 git clone http://darcs.haskell.org/ghc.git/
 cd ghc
 # no-dph saves you time by not compiling DPH, use as needed
 ./sync-all --testsuite --no-dph get 
-# BEGIN - Only for syb-opt (which needs modified base libraries for inlining info)
+# BEGIN - Only for hermit-syb (which needs modified base libraries for inlining info)
 # cd libraries
 # rm -rf base/
 # git clone http://michaeldadams.org/projects/hermit/base.git
-# cd ..
-# END - Only for syb-opt
+# cd ghc-prim
+# wget http://michaeldadams.org/projects/hermit/ghc.diff-inline-list-eq
+# git am ghc.diff-inline-list-eq
+# cd ../..
+# END - Only for hermit-syb
 # saves some headaches
 git config --global diff.ignoreSubmodules dirty
 # apply the space leak patch
-# on a mac: `curl -O` instead of `wget`
 wget http://hackage.haskell.org/trac/ghc/raw-attachment/ticket/7702/Fix-thunk-leak-in-CoreM-s-CoreWriter-7702.patch
 git am Fix-thunk-leak-in-CoreM-s-CoreWriter-7702.patch
 # set up mk/build.mk
