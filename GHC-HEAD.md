@@ -67,9 +67,16 @@ git clone https://github.com/ku-fpg/kure.git
 cd kure
 cabal install
 cd ..
-# syb - if running syb-opt
+# syb - if running hermit-syb
 git clone http://michaeldadams.org/projects/hermit/syb.git
 cd syb
+cabal install
+cd ..
+# haskell-src - if running hermit-syb
+git clone git clone git://github.com/haskell-pkg-janitors/haskell-src.git
+cd haskell-src
+wget http://michaeldadams.org/projects/hermit/haskell-src.diff-expose-all-unfoldings
+git apply haskell-src.diff-expose-all-unfoldings
 cabal install
 cd ..
 # hermit
