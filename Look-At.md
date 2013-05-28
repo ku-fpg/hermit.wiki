@@ -1,0 +1,1 @@
+http://haskell-suite.github.io/haskell-packages/
