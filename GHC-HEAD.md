@@ -19,9 +19,6 @@ cd ghc
 # END - Only for hermit-syb
 # saves some headaches
 git config --global diff.ignoreSubmodules dirty
-# apply the space leak patch
-wget http://hackage.haskell.org/trac/ghc/raw-attachment/ticket/7702/Fix-thunk-leak-in-CoreM-s-CoreWriter-7702.patch
-git am Fix-thunk-leak-in-CoreM-s-CoreWriter-7702.patch
 # set up mk/build.mk
 cp mk/build.mk.sample mk/build.mk
 ```
