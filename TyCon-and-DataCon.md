@@ -3,10 +3,22 @@
   * http://hackage.haskell.org/trac/ghc/wiki/Commentary/Compiler/DataTypes
   * basic data types `types/TyCon.lhs` and `basicTypes/DataCon.lhs`
   * restrictions for `TyCon` names http://hackage.haskell.org/trac/ghc/wiki/Commentary/Compiler/NameType
-  * The `mg_tcs` field holds data declarations; grepping give shits in typecheck (cf `tcg_tcs`), vectorise, and tidyPgm
+  * The `mg_tcs` field holds data declarations; grepping gives hits in typecheck (cf `tcg_tcs`), vectorise, and tidyPgm
   * things to possibly mimic:
     * `typecheck/TcTyClsDecls.lhs` builds `TyCon`s from `HsSyn`
     * `vectorise/Vectorise/Type/TyConDecl.lhs` builds `TyCon`s from other `TyCon`s
+
+  * see `Note [Data Constructor Naming]`
+    * "worker data con(structor)" deals with unpacking, etc; sometimes called "rep con"
+  * see `Note [Data type families]`
+    * "rep(repsentation) ty(pe) con(structor)" deals with data (and type?) families
+
+### building `TyCon`s
+
+  * `TyCon`s are mutually recursive with their `DataCon`s (if they have them)
+
+  * `basicTypes/DataCon.buildAlgTyCon`
+  * `iface/BuildTyDecl.buildDataCon`
 
 ## Long-Term
 
