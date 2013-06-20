@@ -7,6 +7,7 @@
   * things to possibly mimic:
     * `typecheck/TcTyClsDecls.lhs` builds `TyCon`s from `HsSyn`
     * `vectorise/Vectorise/Type/TyConDecl.lhs` builds `TyCon`s from other `TyCon`s
+      * though much of this work seems to be done by earlier passes; cf `mg_vect_decls` and `mg_vect_info`
 
   * see `Note [Data Constructor Naming]`
     * "worker data con(structor)" deals with unpacking, etc; sometimes called "rep con"
@@ -17,8 +18,16 @@
 
   * `TyCon`s are mutually recursive with their `DataCon`s (if they have them)
 
-  * `basicTypes/DataCon.buildAlgTyCon`
-  * `iface/BuildTyDecl.buildDataCon`
+  * `basicTypes/DataCon.buildAlgTyCon` - pure
+  * `iface/BuildTyDecl.buildDataCon` - `forall m n (TcRnIf m n)`; just for uniques and the name cache
+
+## Can we just invoke the normal parser?
+
+No. The `FastString`s from parsing the original module will differ from the `FastString`s from parsing the additional syntax. This because the plugin will have its own `FastString.string_table`, separate from that of the host compiler image. There may be more obstacles, but that is the first that I have found that would seem to require a GHC patch.
+
+cf `simplCore/CoreMonad.reinitializeGlobals` and `FastString.string_table`
+
+[I've emailed ghc-devs about this etc.](http://www.haskell.org/pipermail/ghc-devs/2013-June/001532.html)
 
 ## Long-Term
 
