@@ -1,3 +1,13 @@
+Our goal is to generate new type declarations from within HERMIT. The initial motivating example is defunctionalization, during which we need to create a data type for the explicit closures. Long-term, however, we'd like to allow adding just about anything to the current module.
+
+Building the `TyCon` and `DataCon` structures and populating `mg_tcs` seems to be the necessity. The Tidy and CG passes generate the bindings for implicit things, and both of those are downstream of our plugin.
+
+Objectives:
+
+  * Avoid duplicating much from the GHC API (could lead to GHC patches)
+  * Expose nice abstractions via the HERMIT API/shell
+  * Support all declarations
+
 ## Overview of Relevant GHC API
 
   * http://hackage.haskell.org/trac/ghc/wiki/Commentary/Compiler/DataTypes
