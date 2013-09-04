@@ -1,1 +1,0 @@
-Fix Core Lint error with bash (instead of simplify) in RenumberInt benchmark.
