@@ -71,7 +71,7 @@ cd syb
 cabal install
 cd ..
 # haskell-src
-git clone git clone git://github.com/haskell-pkg-janitors/haskell-src.git
+git clone git://github.com/haskell-pkg-janitors/haskell-src.git
 cd haskell-src
 wget http://michaeldadams.org/projects/hermit/haskell-src.diff-expose-all-unfoldings
 git apply haskell-src.diff-expose-all-unfoldings
