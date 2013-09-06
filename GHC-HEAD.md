@@ -29,7 +29,7 @@ uncomment: `BuildFlavour = quick`
 
 change: `GhcLibWays = $(if $(filter $(DYNAMIC_GHC_PROGRAMS),YES),v dyn,v)`
 
-   to: `GhcLibWays = v dyn p`
+   to: `GhcLibWays = p $(if $(filter $(DYNAMIC_GHC_PROGRAMS),YES),v dyn,v)`
 
 Now build ghc with the following three commands (and grab drink of your choice):
 ```
