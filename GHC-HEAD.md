@@ -50,10 +50,6 @@ pwd
 add the result of `pwd` to the beginning of your PATH. With the symlink, should allow you to use
 your existing cabal with your newly compiled GHC HEAD
 try: `which ghc` and `ghc -V` to make sure the right one is being used
-also, edit your ~/.cabal/config to uncomment (or add) the following:
-```
-    shared: True
-```
 
 Now to build HERMIT itself:
 
