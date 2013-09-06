@@ -4,7 +4,7 @@ Building a patched GHC HEAD for HERMIT:
 # If on windows, uncomment the following line:
 # git config --global core.autocrlf false
 # NB: on a mac `curl -O` instead of `wget`
-git clone http://darcs.haskell.org/ghc.git/
+git clone git://git.haskell.org/ghc.git
 cd ghc
 # no-dph saves you time by not compiling DPH, use as needed
 ./sync-all --testsuite --no-dph get 
