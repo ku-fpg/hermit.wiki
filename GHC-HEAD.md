@@ -1,5 +1,15 @@
 Building a patched GHC HEAD for HERMIT:
 
+First, you need to update happy and alex to the very latest versions so they generate correct primops for HEAD.
+
+```
+cabal update
+cabal install alex
+cabal install happy
+```
+
+Then, build HEAD itself.
+
 ```
 # If on windows, uncomment the following line:
 # git config --global core.autocrlf false
