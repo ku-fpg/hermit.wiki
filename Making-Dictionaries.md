@@ -1,4 +1,4 @@
-Based on what is done in `typecheck/TcInstDcls.lhs, I think the following will possibly allow us to piece together a `Typeable` dictionary from a `Type`. Most of this is based on this bit starting on line 563 of that file:
+Based on what is done in `typecheck/TcInstDcls.lhs`, I think the following will possibly allow us to piece together a `Typeable` dictionary from a `Type`. Most of this is based on this bit starting on line 563 of that file:
 
 ```haskell
         -- Finally, construct the Core representation of the instance.
