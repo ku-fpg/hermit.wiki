@@ -83,9 +83,9 @@ overlap_flag <- getOverlapFlag
 cls <- tcLookupClass typeableClassName
 dfun_name <- newDFunName cls tys noSrcSpan
 -- do a lookup of dfun_name in a name cache?? not sure
-let dfun_id = mkDictFunId dfun_name tyvars? thetaTy? cls tys
 (subst, tyvars') <- tcInstSkolTyVars tyvars?
-ispec <- mkLocalInstance dfun_id overlap_flag tyvars' cls (substTys subst tys)
+let dfun_id = mkDictFunId dfun_name tyvars? thetaTy? cls tys
+    ispec = mkLocalInstance dfun_id overlap_flag tyvars' cls (substTys subst tys)
 bnds <- tcInstDecl2 (InstInfo { iSpec  = ispec, iBinds = VanillaInst binds? uprags? False }
 
 -- in the DsM monad
