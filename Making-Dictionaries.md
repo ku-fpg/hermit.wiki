@@ -90,7 +90,10 @@ tysToInstBinds tys = do
       ispec = mkLocalInstance dfun_id overlap_flag tyvars' cls (substTys subst tys)
   tcInstDecl2 (InstInfo { iSpec  = ispec, iBinds = VanillaInst binds? uprags? False }
 
--- can we run the DsM monad inside CoreM?
+-- runTcMToCoreM is Nick's hypothetical means of running TcM stuff
+-- runDsMToCoreM doesn't exist... can we run the DsM monad inside CoreM?
 typeToDictBinds :: Type -> CoreM [(Id,CoreExpr)]
 typeToDictBinds ty = runTcMToCoreM (tysToInstBinds [ty]) >>= runDsMToCoreM . dsLHsBinds
 ```
+
+What exactly have we gotten out? Maybe instead of calling `tcInstDecl2` directly we can just pull out the parts that set up the `DFunUnfolding` and INLINE/SPECIALIZE flags and build a `CoreExpr` directly, bypassing the need to run `dsLHsBinds`.
