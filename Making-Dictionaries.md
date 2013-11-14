@@ -78,16 +78,19 @@ dsLHsBinds :: LHsBinds Id -> DsM [(Id,CoreExpr)]
 Putting it together-ish (question marks on variables that I don't know how to get):
 
 ```haskell
-let tys = [targetTy] -- I think
-overlap_flag <- getOverlapFlag
-cls <- tcLookupClass typeableClassName
-dfun_name <- newDFunName cls tys noSrcSpan
--- do a lookup of dfun_name in a name cache?? not sure
-(subst, tyvars') <- tcInstSkolTyVars tyvars?
-let dfun_id = mkDictFunId dfun_name tyvars? thetaTy? cls tys
-    ispec = mkLocalInstance dfun_id overlap_flag tyvars' cls (substTys subst tys)
-bnds <- tcInstDecl2 (InstInfo { iSpec  = ispec, iBinds = VanillaInst binds? uprags? False }
+-- tys = [targetTy] (I think?)
+tysToInstBinds :: [Type] -> TcM (LHsBinds Id)
+tysToInstBinds tys = do
+  overlap_flag <- getOverlapFlag
+  cls <- tcLookupClass typeableClassName
+  dfun_name <- newDFunName cls tys noSrcSpan
+  -- do a lookup of dfun_name in a name cache?? not sure
+  (subst, tyvars') <- tcInstSkolTyVars tyvars?
+  let dfun_id = mkDictFunId dfun_name tyvars? thetaTy? cls tys
+      ispec = mkLocalInstance dfun_id overlap_flag tyvars' cls (substTys subst tys)
+  tcInstDecl2 (InstInfo { iSpec  = ispec, iBinds = VanillaInst binds? uprags? False }
 
--- in the DsM monad
-coreBnds <- dsLHsBinds bnds
+-- can we run the DsM monad inside CoreM?
+typeToDictBinds :: Type -> CoreM [(Id,CoreExpr)]
+typeToDictBinds ty = runTcMToCoreM (tysToInstBinds [ty]) >>= runDsMToCoreM . dsLHsBinds
 ```
