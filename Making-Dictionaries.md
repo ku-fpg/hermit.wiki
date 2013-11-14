@@ -1,4 +1,21 @@
-So following what is done in typecheck/TcGenGenerics.lhs, I think the following will possibly allow us to piece together a `Typeable` dictionary from a `Type`.
+Based on what is done in `typecheck/TcInstDcls.lhs, I think the following will possibly allow us to piece together a `Typeable` dictionary from a `Type`. Most of this is based on this bit starting on line 563 of that file:
+
+```haskell
+        -- Finally, construct the Core representation of the instance.
+        -- (This no longer includes the associated types.)
+        ; dfun_name <- newDFunName clas inst_tys (getLoc poly_ty)
+                -- Dfun location is that of instance *header*
+
+        ; overlap_flag <- getOverlapFlag
+        ; (subst, tyvars') <- tcInstSkolTyVars tyvars
+        ; let dfun      = mkDictFunId dfun_name tyvars theta clas inst_tys
+              ispec     = mkLocalInstance dfun overlap_flag tyvars' clas (substTys subst inst_tys)
+                            -- Be sure to freshen those type variables, 
+                            -- so they are sure not to appear in any lookup
+              inst_info = InstInfo { iSpec  = ispec, iBinds = VanillaInst binds uprags False }
+
+        ; return ( [inst_info], tyfam_insts0 ++ concat tyfam_insts1 ++ datafam_insts) }
+```
 
 Assuming we can make a `Name` for the class, we can look up the `Class` with:
 
@@ -37,4 +54,40 @@ mkDictFunId :: Name      -- Name to use for the dict fun;
 
 Following a few functions, the `[TyVar]` become the forall-quantified type variables in the type of the `Id`, I believe. Not clear what the `ThetaType` is... superclass constraint?
 
-I'm also not clear (yet) if the resulting `Id` magically has the correct DFun unfolding, or if we need to construct that separately.
+Then we can make use of `mkLocalInstance`:
+
+```haskell
+mkLocalInstance :: DFunId -> OverlapFlag
+                -> [TyVar] -> Class -> [Type]
+                -> ClsInst
+```
+
+And make a call to this big function which seems to set up the `UnfoldingInfo` and all that:
+
+```haskell
+-- typecheck/TcInstDcls.lhs
+tcInstDecl2 :: InstInfo Name -> TcM (LHsBinds Id)
+```
+
+Finally we use the desugarer to generate `CoreExpr`:
+
+```haskell
+dsLHsBinds :: LHsBinds Id -> DsM [(Id,CoreExpr)]
+```
+
+Putting it together-ish (question marks on variables that I don't know how to get):
+
+```haskell
+let tys = [targetTy] -- I think
+overlap_flag <- getOverlapFlag
+cls <- tcLookupClass typeableClassName
+dfun_name <- newDFunName cls tys noSrcSpan
+-- do a lookup of dfun_name in a name cache?? not sure
+let dfun_id = mkDictFunId dfun_name tyvars? thetaTy? cls tys
+(subst, tyvars') <- tcInstSkolTyVars tyvars?
+ispec <- mkLocalInstance dfun_id overlap_flag tyvars' cls (substTys subst tys)
+bnds <- tcInstDecl2 (InstInfo { iSpec  = ispec, iBinds = VanillaInst binds? uprags? False }
+
+-- in the DsM monad
+coreBnds <- dsLHsBinds bnds
+```
