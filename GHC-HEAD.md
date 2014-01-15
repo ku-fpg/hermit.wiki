@@ -17,7 +17,7 @@ Then, build HEAD itself.
 git clone git://git.haskell.org/ghc.git
 cd ghc
 # no-dph saves you time by not compiling DPH, use as needed
-./sync-all --testsuite --no-dph get 
+./sync-all --no-dph get 
 # BEGIN - Only for hermit-syb (which needs modified base libraries for inlining info)
 # cd libraries
 # rm -rf base/
