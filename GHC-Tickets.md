@@ -1,7 +1,7 @@
 ## HERMIT-related GHC tickets
 
 ### New
-- [8276](https://ghc.haskell.org/trac/ghc/ticket/8276) - GHC panic when touching static flags on Windows
+- ~~[8276](https://ghc.haskell.org/trac/ghc/ticket/8276)~~ [10301](https://ghc.haskell.org/trac/ghc/ticket/10301) - GHC panic when touching static flags on Windows
 
 ### Fixed
 - [7162](http://hackage.haskell.org/trac/ghc/ticket/7162) - Rules that never fire
