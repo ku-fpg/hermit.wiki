@@ -1,6 +1,6 @@
 A collection of notes about the implementation (what could be improved, deprecated, changed, etc):
 
-== Tests ==
+# Tests
 
 * Run the examples with `make test`. The reference output for the diffs is in `tests/golden`. If `make test` spits out some diff output, that means a test failed due to differing output. If you look at the diff and think the new output is correct, then delete the appropriate `*.ref` file in `tests/golden` and run `make test` again. The test script will detect that no reference file exists and generate a new one. This can then be committed to the repo.
 
