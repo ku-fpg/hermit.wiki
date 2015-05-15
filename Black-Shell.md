@@ -10,6 +10,9 @@ Examples
 ## Local Types
 
 Every HERMIT type has a local reflection, as needed, that is actually a JSON `Value` inside.
+The problem with this, vs overloading, is we need to write down each primitive *twice*. It turns
+out that the primitives in the black shell tend to have higher-level types that their KURE/HERMIT
+primitives.
 
 ````Haskell
 newtype RewriteH :: * -> * where
