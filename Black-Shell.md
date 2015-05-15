@@ -12,8 +12,11 @@ Examples
 Every HERMIT type has a local reflection, as needed, that is actually a JSON `Value` inside.
 
 ````Haskell
-data RewriteH :: * -> * where
+newtype RewriteH :: * -> * where
   RewriteH :: Value -> RewriteH a
+
+newtype TransformH :: * -> * -> * where
+  TransformH :: Value -> TransformH a
 ````
 
 ## Remote Types
