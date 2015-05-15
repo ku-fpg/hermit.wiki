@@ -7,6 +7,14 @@ Examples
     GHCi> perform display
     GHCi> perform betaRewrite
 
+## Local Types
+
+Every HERMIT type has a local reflection, as needed, that is actually a JSON `Value` inside.
+
+````Haskell
+data RewriteH :: * -> * where
+  RewriteH :: Value -> RewriteH a
+````
 
 ## Remote Types
 
