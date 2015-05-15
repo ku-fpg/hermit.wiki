@@ -8,4 +8,22 @@ Examples
     GHCi> perform betaRewrite
 
 
+## Remote Types
+
+We have a union type of all black shell effects, and a perform function, that does them.
+
+````Haskell
+data TypedEffectH :: * -> * where
+  ShellEffectH           :: ShellEffect                         -> TypedEffectH ()
+  RewriteLCoreH          :: RewriteH LCore                      -> TypedEffectH ()
+  RewriteLCoreTCH        :: RewriteH LCoreTC                    -> TypedEffectH ()
+  TransformLCorePathH    :: TransformH LCore LocalPathH         -> TypedEffectH ()
+
+performTypedEffectH :: (MonadCatch m, CLMonad m) => TypedEffectH a -> m a
+````
+
+For now, all effects return (), but later we will have the transforms return the results of queries, so that the local black shell can use them.
+
+
+
 
