@@ -6,9 +6,10 @@ A collection of notes about the implementation (what could be improved, deprecat
 
 * Another way to run tests is
 
-     $ cabal exec bash
-     $ echo main | ghci Main.hs
-
+````
+$ cabal exec bash
+$ echo main | ghci Main.hs
+````
 
 * An obvious improvement would be to modify `make test` to do whatever is necessary to indicate success/failure to Travis CI, so it can run the tests on each commit/push. I generally run the tests before pushing, and they have been useful at catching things.
 
