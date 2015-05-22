@@ -21,7 +21,7 @@ We rarely break the build (I swear!), so those wishing for the absolute latest a
 
 We'll use the following simple program (in Fib.hs) as our target for the next few examples.
 
-```
+```haskell
 module Main where
 
 main = print $ fib 35
