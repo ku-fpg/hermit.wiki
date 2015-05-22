@@ -77,7 +77,7 @@ Lets explain some things, from the top:
 * Also by default, HERMIT runs at the front of the optimization pipeline. The code you're about to see is the result of the desugarer. GHC's normal optimizations will run after this interactive session.
 * The `0` in the prompt is the AST number you are working on. More on that later.
 
-The initial view just shows the module signature. You can step down into a list of top-level bindings using the `down` command.
+The initial view just shows the module signature. You can step down into a list of top-level bindings using the `prog` command.
 
 ```
 hermit<0> down
