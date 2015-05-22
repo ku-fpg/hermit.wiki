@@ -10,9 +10,9 @@ Objectives:
 
 ## Overview of Relevant GHC API
 
-  * http://hackage.haskell.org/trac/ghc/wiki/Commentary/Compiler/DataTypes
+  * https://ghc.haskell.org/trac/ghc/wiki/Commentary/Compiler/DataTypes
   * basic data types `types/TyCon.lhs` and `basicTypes/DataCon.lhs`
-  * restrictions for `TyCon` names http://hackage.haskell.org/trac/ghc/wiki/Commentary/Compiler/NameType
+  * restrictions for `TyCon` names https://ghc.haskell.org/trac/ghc/wiki/Commentary/Compiler/NameType
   * The `mg_tcs` field holds data declarations; grepping gives hits in typecheck (cf `tcg_tcs`), vectorise, and tidyPgm
   * things to possibly mimic:
     * `typecheck/TcTyClsDecls.lhs` builds `TyCon`s from `HsSyn`
