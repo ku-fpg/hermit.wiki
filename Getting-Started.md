@@ -80,7 +80,7 @@ Lets explain some things, from the top:
 The initial view just shows the module signature. You can step down into a list of top-level bindings using the `prog` command.
 
 ```
-hermit<0> down
+hermit<0> prog
 rec fib = λ ds →
       case ds of wild ▲
         I# ds →
