@@ -151,7 +151,7 @@ main = runMainIO () main
 hermit<3>
 ```
 
-We ran two commands: `simplify` and `unshadow`. The former does some basic dead code and inlining things, while the rather makes the human readable names of variables distinct (they were already distinct via their internal uniques). HERMIT prints the result after each command, so this looks like a lot of output. To make it more clear, lets view the difference between AST 1 (which we started on) and AST 3 (which is where we are now).
+We ran two commands: `simplify` and `unshadow`. The former does some basic dead code and inlining things, while the latter makes the human readable names of variables distinct (they were already distinct via their internal uniques). HERMIT prints the result after each command, so this looks like a lot of output. To make it more clear, lets view the difference between AST 1 (which we started on) and AST 3 (which is where we are now).
 
 ```
 hermit<3> diff 1 3
