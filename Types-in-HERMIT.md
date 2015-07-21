@@ -89,20 +89,24 @@ Question: Why does `queryK` return an AST?
 
 ## Plan
 
+ * (X) -- to delete 
+ * (?) -- Not sure how to remove
+
+
 Name | Type | Notes
 -----|------|------- 
-cl_pstate         | PluginState            | Access to the enclosing plugin state. This is propagated back to the plugin after the CLT computation ends. We do it this way  because nested StateT is a pain. |
-cl_height         | Int                    | console height, in lines |
-cl_scripts        | [(ScriptName,Script)]  | |
-cl_nav            | Bool                   | keyboard input the nav panel |
-cl_foci           | M.Map AST PathStack    | focus assigned to each AST |
-cl_tags           | M.Map AST [String]     | list of tags on an AST |
-cl_proofstack     | M.Map AST [ProofTodo]  | stack of todos for the proof shell |
-cl_window         | PathH                  | path to beginning of window, always a prefix of focus path in kernel |
-cl_externals      | [External]             | Currently visible externals |
-cl_running_script | Maybe Script           | Nothing = no script running, otherwise the remaining script commands |
-cl_safety         | Safety                 | which level of safety we are running in |
-cl_templemmas     | TVar [(HermitC,LemmaName,Lemma)] | updated by kernel env with temporary obligations |
-cl_failhard       | Bool                   | Any exception will cause an abort. |
-cl_diffonly       | Bool                   | Print diffs instead of full focus. |
+cl_pstate (X)        | PluginState            | Access to the enclosing plugin state. This is propagated back to the plugin after the CLT computation ends. We do it this way  because nested StateT is a pain. |
+cl_height (X)       | Int                    | console height, in lines |
+cl_scripts (X)       | [(ScriptName,Script)]  | |
+cl_nav (X)           | Bool                   | keyboard input the nav panel |
+cl_foci (?)          | M.Map AST PathStack    | focus assigned to each AST |
+cl_tags (?)          | M.Map AST [String]     | list of tags on an AST |
+cl_proofstack (?)     | M.Map AST [ProofTodo]  | stack of todos for the proof shell |
+cl_window (X)     | PathH                  | path to beginning of window, always a prefix of focus path in kernel |
+cl_externals (X)     | [External]             | Currently visible externals |
+cl_running_script (X) | Maybe Script           | Nothing = no script running, otherwise the remaining script commands |
+cl_safety (?)        | Safety                 | which level of safety we are running in |
+cl_templemmas (?)    | TVar [(HermitC,LemmaName,Lemma)] | updated by kernel env with temporary obligations |
+cl_failhard  (?)     | Bool                   | Any exception will cause an abort. |
+cl_diffonly (X)     | Bool                   | Print diffs instead of full focus. |
 
